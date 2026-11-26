@@ -1,4 +1,4 @@
-# Huffman-Shannon_fano
+ Huffman-Shannon_fano
 # Aim:
 Consider a discrete memoryless source with symbols and statistics {0.125, 0.0625, 0.25, 0.0625, 0.125, 0.125, 0.25} for its output. 
 Apply the Huffman and Shannon-Fano to this source. 
@@ -76,3 +76,4 @@ print(f"Variance: {var}")
 
 ## RESULTS: 
  The Huffman and Shannon-Fano coding techniques have been successfully applied to the given source. The average codeword length, entropy, variance, redundancy, and efficiency have been computed.
+
