@@ -1,79 +1,70 @@
- Huffman-Shannon_fano
+# Huffman-Shannon_fano
 # Aim:
 Consider a discrete memoryless source with symbols and statistics {0.125, 0.0625, 0.25, 0.0625, 0.125, 0.125, 0.25} for its output. 
 Apply the Huffman and Shannon-Fano to this source. 
 Show that by drawing the tree diagram, and 
 Calculate the average code word length, entropy, variance, redundancy, and efficiency.
 # Tools Required:
-
-Python with NumPy and SciPy libraries, Google Colab.
-
-## PROGRAM: 
-```
-# Huffman and Shannon-Fano Coding
+Google Colab
+# Program:
 import numpy as np
-import math 
+import math
 
-L  = 0
+L = 0
 hs = 0
 p = []
 lk = []
-n = int(input("Enter the number of Samples: "))
 
-for i in range(n): 
-    pr = float(input(f"Enter the probability of sample {i + 1}: "))  
+n = int(input("Enter the number of Samples : "))
+
+for i in range(n):
+    pr = float(input(f"Enter the probability of sample values {i + 1}: "))
     p.append(pr)
 
-for j in range(n): 
-    l = float(input(f"Enter the length of sample {j + 1}: "))  
+for j in range(n):
+    l = float(input(f"Enter the length of the sample values {j + 1}: "))
     lk.append(l)
 
-# Average Codeword Length
+# Avg length of the code word
 for k in range(n):
     Avg1 = p[k] * lk[k]
-    L += Avg1
+    L = L + Avg1
 
-# Entropy Calculation
+# Entropy
 for k in range(n):
     e = p[k] * math.log(1 / p[k], 2)
-    hs += e
+    hs = hs + e
+
 hs = round(hs, 3)
 
-# Efficiency Calculation
-eff = round(hs / L, 3)
+# Efficiency
+eff = hs / L
+eff = round(eff, 3)
 
-# Redundancy Calculation
+# Redundancy
 red = round(1 - eff, 3)
 
-# Variance Calculation
+# Variance
 var = 0
 for k in range(n):
-    var1 = p[k] * (lk[k] - L) ** 2
-    var += var1
+    var1 = p[k] * ((lk[k] - L) ** 2)
+    var = var + var1
+
 var = round(var, 3)
 
-print(f"Average Codeword Length: {L}")
-print(f"Entropy: {hs}")
-print(f"Efficiency: {eff}")
-print(f"Redundancy: {red}")
-print(f"Variance: {var}")
+print(f"Average Codeword Length is : {L}")
+print(f"Entropy is : {hs}")
+print(f"Efficiency is : {eff}")
+print(f"Redundancy is : {red}")
+print(f"Variance is : {var}")
+# Calculation:
+<img width="892" height="1376" alt="image" src="https://github.com/user-attachments/assets/8c32aeff-9528-40f2-8df5-49a792bfa221" />
+<img width="936" height="1514" alt="image" src="https://github.com/user-attachments/assets/8b1e71e5-97e2-4803-870e-afd159875d4a" />
+<img width="907" height="1432" alt="image" src="https://github.com/user-attachments/assets/45f4112c-663d-4223-bb7d-199b199fb1d6" />
 
-```
-## CALCULATION: 
+# Output
+<img width="591" height="445" alt="image" src="https://github.com/user-attachments/assets/885d45cc-ce6a-4888-bd42-76054dc09c6a" />
 
-![WhatsApp Image 2025-09-29 at 8 32 22 AM](https://github.com/user-attachments/assets/5e3a6e4c-8671-4912-bd64-cd9f0c6fe07d)
-
-
-![WhatsApp Image 2025-09-29 at 8 32 47 AM](https://github.com/user-attachments/assets/dd4ea952-8d5a-4bbf-820b-c162807cbdd4)
-
-
-![WhatsApp Image 2025-09-29 at 8 33 08 AM](https://github.com/user-attachments/assets/ca4a2c9a-ce40-4da8-810a-9f544ce483fb)
-
-
-## OUTPUT:
-
-<img width="468" height="454" alt="image" src="https://github.com/user-attachments/assets/8520adb5-808a-48cc-b22e-5c40a55293b2" />
-
-## RESULTS: 
- The Huffman and Shannon-Fano coding techniques have been successfully applied to the given source. The average codeword length, entropy, variance, redundancy, and efficiency have been computed.
+# Results:
+Thus, the Source Coding Theorem was successfully simulated and verified using Huffman and Shannon-Fano coding techniques. Huffman coding produced better compression efficiency with a lower average code length compared to Shannon-Fano coding.
 
